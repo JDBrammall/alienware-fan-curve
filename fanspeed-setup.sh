@@ -36,9 +36,11 @@ increase cooling. It is reset to 0 (firmware control) when the service stops.
 import argparse, glob, os, signal, sys, time
 
 # (temperature C, boost 0-255); values in between are interpolated.
-CPU_CURVE = [(50, 0), (60, 20), (65, 40), (70, 100), (80, 180), (88, 255)]
+CPU_CURVE = [(50, 0), (60, 20), (65, 45), (70, 75), (75, 125), (80, 180), (88, 255)]
 GPU_CURVE = [(50, 0), (60, 70), (70, 150), (78, 220), (83, 255)]
-FALL_STEP = 8      # max boost decrease per tick: ramps up at once, down gently
+FALL_STEP = 8      # max boost decrease per tick
+CPU_RISE_STEP = 4  # max CPU boost increase per tick, so short spikes stay quiet...
+CPU_HOT = 75       # ...but from this temperature up, CPU fans speed up at once
 REWRITE = 15       # rewrite at least every N ticks (sleep/profile change may reset it)
 
 def interp(curve, t):
@@ -100,10 +102,13 @@ def main():
             changed = False
             for zone, curve in (("CPU", CPU_CURVE), ("GPU", GPU_CURVE)):
                 try:
-                    want = interp(curve, int(read(os.path.join(d, sensors[zone] + "_input"))) / 1000)
+                    temp = int(read(os.path.join(d, sensors[zone] + "_input"))) / 1000
+                    want = interp(curve, temp)
                 except (OSError, ValueError):
-                    want = 255          # cannot see the temperature: cool fully
+                    temp, want = 999, 255   # cannot see the temperature: cool fully
                 new = max(want, level[zone] - FALL_STEP)
+                if zone == "CPU" and temp < CPU_HOT:
+                    new = min(new, level[zone] + CPU_RISE_STEP)
                 changed |= new != level[zone]
                 level[zone] = new
             if changed or tick % REWRITE == 0:

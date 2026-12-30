@@ -30,8 +30,9 @@ cooling. Every 2 seconds the service reads the temperatures and sets the boost:
 |---|---|
 | 50°C or less | 0 |
 | 60°C | 20 |
-| 65°C | 40 |
-| 70°C | 100 |
+| 65°C | 45 |
+| 70°C | 75 |
+| 75°C | 125 |
 | 80°C | 180 |
 | 88°C or more | 255 |
 
@@ -43,9 +44,10 @@ cooling. Every 2 seconds the service reads the temperatures and sets the boost:
 | 78°C | 220 |
 | 83°C or more | 255 |
 
-The CPU curve is kept gentle below 70°C so the laptop is quieter in light use.
+The CPU fans climb gradually below 75°C, so light use stays quieter and short
+temperature spikes don't make them surge. From 75°C up they react at once.
 
-Fans speed up at once and slow down gradually. If a temperature can't be read,
+The GPU fans always speed up at once. All fans slow down gradually. If a temperature can't be read,
 the fans for that chip go to full boost. When the service is stopped, boost
 returns to 0.
 
