@@ -1,5 +1,6 @@
 #!/bin/bash
-# Sets up temperature-based fan control on an Alienware laptop running Bazzite.
+# Fans-only setup: temperature-based fan control on an Alienware laptop running
+# Bazzite. For lighting as well, use cryo-setup.sh instead (not both).
 # Usage: ./fanspeed-setup.sh      (asks for your password; safe to run again)
 # Undo:  ./uninstall.sh
 set -euo pipefail
@@ -10,6 +11,13 @@ fi
 
 BIN=/usr/local/bin/alienware-fan-curve
 UNIT=/etc/systemd/system/alienware-fan-curve.service
+
+# --- Cryo controls the same fans, so only one may be installed ---
+if systemctl is-active --quiet cryod.service; then
+    echo "ERROR: Cryo is already controlling the fans, so nothing was changed." >&2
+    echo "To use this instead of Cryo, run 'bash uninstall.sh' first." >&2
+    exit 1
+fi
 
 # --- Check this machine has the controls we need ---
 HW=""
