@@ -26,13 +26,24 @@ The kernel's `alienware_wmi` driver has a "boost" setting (0-255) for each fan.
 Boost is added on top of the firmware's own fan speed, so this can only add
 cooling. Every 2 seconds the service reads the temperatures and sets the boost:
 
-| CPU temp | CPU fan boost | | GPU temp | GPU fan boost |
-|---|---|---|---|---|
-| 50°C or less | 0 | | 50°C or less | 0 |
-| 60°C | 50 | | 60°C | 70 |
-| 70°C | 100 | | 70°C | 150 |
-| 80°C | 180 | | 78°C | 220 |
-| 88°C or more | 255 | | 83°C or more | 255 |
+| CPU temp | CPU fan boost |
+|---|---|
+| 50°C or less | 0 |
+| 60°C | 20 |
+| 65°C | 40 |
+| 70°C | 100 |
+| 80°C | 180 |
+| 88°C or more | 255 |
+
+| GPU temp | GPU fan boost |
+|---|---|
+| 50°C or less | 0 |
+| 60°C | 70 |
+| 70°C | 150 |
+| 78°C | 220 |
+| 83°C or more | 255 |
+
+The CPU curve is kept gentle below 70°C so the laptop is quieter in light use.
 
 Fans speed up at once and slow down gradually. If a temperature can't be read,
 the fans for that chip go to full boost. When the service is stopped, boost

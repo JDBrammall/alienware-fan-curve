@@ -36,7 +36,7 @@ increase cooling. It is reset to 0 (firmware control) when the service stops.
 import argparse, glob, os, signal, sys, time
 
 # (temperature C, boost 0-255); values in between are interpolated.
-CPU_CURVE = [(50, 0), (60, 50), (70, 100), (80, 180), (88, 255)]
+CPU_CURVE = [(50, 0), (60, 20), (65, 40), (70, 100), (80, 180), (88, 255)]
 GPU_CURVE = [(50, 0), (60, 70), (70, 150), (78, 220), (83, 255)]
 FALL_STEP = 8      # max boost decrease per tick: ramps up at once, down gently
 REWRITE = 15       # rewrite at least every N ticks (sleep/profile change may reset it)
